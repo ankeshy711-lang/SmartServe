@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartServe — Food Ordering</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-logo">🍽️ SmartServe</div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- ========== HOME ========== -->
+    <section id="home" class="section home-section">
+      <div class="home-content">
+        <h1>Welcome to <span class="highlight">SmartServe</span></h1>
+        <p class="home-sub">Fresh food. Fast delivery. Order in seconds.</p>
+        <div class="home-buttons">
+          <a href="#menu" class="btn-primary">Browse Menu</a>
+          <a href="#about" class="btn-secondary">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MENU ========== -->
+    <section id="menu" class="section menu-section">
+      <h2>Our <span class="highlight">Menu</span></h2>
+      <p class="section-subtitle">Pick your favourite dish</p>
+
+      <div class="menu-grid">
+
+        <div class="menu-card">
+          <div class="card-img">🍕</div>
+          <div class="card-info">
+            <h3>Margherita Pizza</h3>
+            <p>Classic tomato, mozzarella & basil</p>
+            <span class="price">₹199</span>
+          </div>
+          <button class="add-btn" onclick="addToCart('Margherita Pizza', 199)">Add to Cart</button>
+        </div>
+
+        <div class="menu-card">
+          <div class="card-img">🍔</div>
+          <div class="card-info">
+            <h3>Veg Burger</h3>
+            <p>Crispy patty with fresh veggies</p>
+            <span class="price">₹149</span>
+          </div>
+          <button class="add-btn" onclick="addToCart('Veg Burger', 149)">Add to Cart</button>
+        </div>
+
+        <div class="menu-card">
+          <div class="card-img">🍜</div>
+          <div class="card-info">
+            <h3>Hakka Noodles</h3>
+            <p>Stir-fried noodles with vegetables</p>
+            <span class="price">₹129</span>
+          </div>
+          <button class="add-btn" onclick="addToCart('Hakka Noodles', 129)">Add to Cart</button>
+        </div>
+
+        <div class="menu-card">
+          <div class="card-img">🍛</div>
+          <div class="card-info">
+            <h3>Paneer Butter Masala</h3>
+            <p>Rich creamy paneer curry</p>
+            <span class="price">₹179</span>
+          </div>
+          <button class="add-btn" onclick="addToCart('Paneer Butter Masala', 179)">Add to Cart</button>
+        </div>
+
+        <div class="menu-card">
+          <div class="card-img">🥗</div>
+          <div class="card-info">
+            <h3>Fresh Garden Salad</h3>
+            <p>Healthy mix of seasonal greens</p>
+            <span class="price">₹99</span>
+          </div>
+          <button class="add-btn" onclick="addToCart('Garden Salad', 99)">Add to Cart</button>
+        </div>
+
+        <div class="menu-card">
+          <div class="card-img">🧁</div>
+          <div class="card-info">
+            <h3>Chocolate Cupcake</h3>
+            <p>Soft & moist chocolate delight</p>
+            <span class="price">₹79</span>
+          </div>
+          <button class="add-btn" onclick="addToCart('Chocolate Cupcake', 79)">Add to Cart</button>
+        </div>
+
+      </div>
+
+      <!-- Cart Summary -->
+      <div class="cart-box" id="cart-box">
+        <h3>🛒 Your Order</h3>
+        <ul id="cart-list"></ul>
+        <p class="cart-total" id="cart-total">Total: ₹0</p>
+        <button class="btn-primary" onclick="placeOrder()">Place Order</button>
+      </div>
+
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="section about-section">
+      <h2>About <span class="highlight">Us</span></h2>
+      <p class="section-subtitle">Who we are and what we believe in</p>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon">🚀</div>
+          <h3>Fast Delivery</h3>
+          <p>Your food reaches you hot and fresh within 30 minutes — guaranteed.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🌿</div>
+          <h3>Fresh Ingredients</h3>
+          <p>We source locally grown, organic ingredients for every dish we serve.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">💳</div>
+          <h3>Easy Ordering</h3>
+          <p>Browse, click, and order in seconds — no fuss, no wait.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="section contact-section">
+      <h2>Contact <span class="highlight">Us</span></h2>
+      <p class="section-subtitle">Find us or get in touch</p>
+
+      <div class="contact-grid">
+
+        <!-- Contact Form -->
+        <div class="contact-form">
+          <input type="text" placeholder="Your Name" id="contact-name" />
+          <input type="email" placeholder="Your Email" id="contact-email" />
+          <textarea placeholder="Your Message" id="contact-message" rows="5"></textarea>
+          <button class="btn-primary" onclick="sendMessage()">Send Message</button>
+          <p class="form-status" id="form-status"></p>
+        </div>
+
+        <!-- Google Maps -->
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.9!2d80.9462!3d26.8467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDUwJzQ4LjEiTiA4MMKwNTYnNDYuMyJF!5e0!3m2!1sen!2sin!4v1"
+            width="100%"
+            height="300"
+            style="border:0; border-radius: 12px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <p>&copy; 2025 SmartServe &nbsp;|&nbsp; Developed by Ankesh Yadav &nbsp;|&nbsp; Roll No: 2300520100110</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
